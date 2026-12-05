@@ -120,8 +120,8 @@ jobs:
           ./scripts/feeds update -i
           ./scripts/feeds install -a
           echo "CONFIG_PACKAGE_${PKG_NAME}=m" >> .config
-          echo "CONFIG_PACKAGE_libuci-lua=m"    >> .config
-          echo "CONFIG_PACKAGE_luasocket=m"    >> .config
+          echo "CONFIG_PACKAGE_kmod-tun=m"    >> .config
+          echo "CONFIG_PACKAGE_luci-compat=m"    >> .config
           make defconfig
 
       - name: Build package

@@ -18,9 +18,9 @@ jobs:
       matrix:
         version: [23.05.6, 25.12.6]
         arch:
-          - { name: mipsel_24kc, target: ramips, subtarget: mt7621 }
+          # - { name: mipsel_24kc, target: ramips, subtarget: mt7621 }
           # - { name: mips_24kc, target: ath79, subtarget: generic }
-          # - { name: x86_64, target: x86, subtarget: 64 }
+          - { name: x86_64, target: x86, subtarget: 64 }
           # - { name: aarch64_generic, target: rockchip, subtarget: armv8 }
 
     steps:
@@ -63,7 +63,7 @@ jobs:
           VERSION="${{ matrix.version }}"
           TARGET="${{ matrix.arch.target }}"
           SUBTARGET="${{ matrix.arch.subtarget }}"
-          SDK_BASE="https://downloads.openwrt.org/releases/${VERSION}/targets/${TARGET}/${SUBTARGET}/"
+          SDK_BASE="https://mirrors.tuna.tsinghua.edu.cn/openwrt/releases/${VERSION}/targets/${TARGET}/${SUBTARGET}/"
           PATTERN="${{ steps.vars.outputs.sdk_pattern }}"
 
           wget -nv -r -l1 -nd -A "$PATTERN" -e robots=off "$SDK_BASE" || true
